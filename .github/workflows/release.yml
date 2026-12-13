@@ -1,0 +1,55 @@
+# Builds the Dailyring installer and publishes a GitHub release when a version tag is pushed.
+#   git tag v1.2.0
+#   git push origin v1.2.0
+# A tag with a suffix (v1.2.0-beta.1) is published as a pre-release.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Read version from tag
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart("v")
+          if ($version -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') {
+            throw "Tag '${{ github.ref_name }}' isn't a version like v1.2.0 or v1.2.0-beta.1"
+          }
+          "VERSION=$version" >> $env:GITHUB_ENV
+
+      # Self-contained, so people don't have to install .NET first.
+      - name: Publish
+        run: dotnet publish Dailyring -c Release -o publish -p:SelfContained=true -p:Version=${{ env.VERSION }} -p:DebugType=None
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup --no-progress -y
+            if ($LASTEXITCODE -ne 0) { throw "Couldn't install Inno Setup" }
+          }
+          & $iscc "/DAppVersion=${{ env.VERSION }}" "/DSourceDir=$pwd\publish" "/O$pwd\dist" installer\Dailyring.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
+
+      - name: Create release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $flags = @("--title", "Dailyring ${{ env.VERSION }}", "--generate-notes")
+          if ("${{ env.VERSION }}".Contains("-")) { $flags += "--prerelease" }
+          gh release create "${{ github.ref_name }}" "dist\Dailyring-${{ env.VERSION }}-setup.exe" @flags

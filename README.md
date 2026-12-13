@@ -32,15 +32,26 @@
   <img src="docs/screenshots/settings.png" width="720" alt="Dailyring settings">
 </p>
 
+## Resource use
+
+Sitting in the tray, Dailyring uses about 20 MB of RAM and 0% CPU.
+
 ## Requirements
 
 - Windows 10 (1809) or later, x64
-- [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
 - Microsoft Edge WebView2 Runtime (already on Windows 11)
+
+## Download
+
+Download `Dailyring-<version>-setup.exe` from the [latest release](https://github.com/iStorry/dailyring/releases/latest) and run it. It installs for your Windows user only (no admin prompt) and adds Dailyring to the Start menu. .NET is included, so there's nothing else to install.
+
+The installer isn't code-signed yet, so Windows SmartScreen may warn about it: choose **More info**, then **Run anyway**.
+
+To remove it, uninstall Dailyring from **Settings > Apps**. That also removes its background task and startup entry, and asks whether to delete your sign-ins and history.
 
 ## Build and run
 
-Needs the .NET 10 SDK.
+Needs the .NET 10 SDK and the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 ```powershell
 dotnet publish Dailyring -c Release -o App
@@ -48,6 +59,17 @@ dotnet publish Dailyring -c Release -o App
 ```
 
 Run it from the folder you want to keep it in: the background task and the startup entry point at that `.exe`. Turn on **Check in automatically** to create the task, and **Start with Windows** to add Dailyring to your startup apps; turning either off removes it again.
+
+## Releasing
+
+Push a version tag and GitHub Actions builds the installer ([installer/Dailyring.iss](installer/Dailyring.iss), Inno Setup) and publishes a release with it attached:
+
+```powershell
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+A tag with a suffix, like `v1.1.0-beta.1`, is published as a pre-release.
 
 ## Disclaimer
 

@@ -36,7 +36,7 @@ public sealed partial class SettingsView : UserControl
     {
         InitializeComponent();
         var version = typeof(SettingsView).Assembly.GetName().Version;
-        VersionText.Text = version is null ? "Dailyring" : $"Dailyring {version.Major}.{version.Minor}";
+        VersionText.Text = version is null ? "Dailyring" : $"Dailyring {version.ToString(3)}";
         foreach (var game in GameCatalog.All) GameCards.Children.Add(BuildCard(game));
     }
 
