@@ -1,69 +1,66 @@
-"""Draws the Dailyring app icon ("reward ring"): Assets/AppIcon.ico (+ a preview PNG).
+"""Draws the Dailyring app icon ("Sunrise D"): Assets/AppIcon.ico, AppIcon.png and a preview PNG.
 
-A day's cycle ring that's nearly complete, a sparkle where it ends, and a check in the middle.
+The letter D as a sun rising: a solid orange D on a cream tile, its lower half cut by
+horizon lines that get wider towards the bottom.
 
 Run:  python make_icon.py <output folder>
-Each size is drawn separately (8x supersampled) so small sizes stay crisp:
-16-20 px use thicker strokes and drop the sparkle.
+Each size is drawn on its own pixel grid (8x supersampled) so small sizes stay crisp:
+the number of horizon lines drops with size, and 16-20 px show a plain D.
 """
-import math
 import sys
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-NAVY = "#1E2A4A"
-TRACK = "#33406A"
-GOLD = "#F5B83D"
-CREAM = "#FFF3D6"
+CREAM = "#FFEDD8"
+ORANGE = "#FF5A1F"
 SIZES = [16, 20, 24, 32, 40, 48, 64, 96, 128, 256]
+SS = 8
+
+
+def lines_for(size: int) -> int:
+    if size <= 20:
+        return 0
+    if size <= 24:
+        return 1
+    if size <= 40:
+        return 2
+    return 3
 
 
 def draw_icon(size: int) -> Image.Image:
-    ss = 8
-    S = size * ss
+    S = size * SS
     img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    p = lambda v: round(v * S)
+    snap = lambda v: round(v * size) * SS          # to a whole target pixel
     tiny = size <= 20
 
     # Tile
-    inset = 0.02 if tiny else 0.04
-    d.rounded_rectangle([p(inset), p(inset), p(1 - inset), p(1 - inset)], radius=p(0.22), fill=NAVY)
+    inset = 0.0 if tiny else 0.035
+    d.rounded_rectangle([round(inset * S), round(inset * S), S - 1 - round(inset * S), S - 1 - round(inset * S)],
+                        radius=round(0.225 * S), fill=CREAM)
 
-    # Ring: dim track, then the gold arc from 12 o'clock round to 210 degrees
-    outer = 0.34 if tiny else 0.32
-    width = 0.13 if tiny else 0.10
-    box = [p(0.5 - outer), p(0.5 - outer), p(0.5 + outer), p(0.5 + outer)]
-    d.arc(box, 0, 360, fill=TRACK, width=p(width))
-    d.arc(box, -90, 210, fill=GOLD, width=p(width))
+    # The D: a stem as wide as half its height, then a half-disc
+    h = 0.66 if tiny else 0.54
+    left = 0.5 - h / 2 + 0.012                     # nudged right: the bowl reads lighter than the stem
+    top, bottom = snap(0.5 - h / 2), snap(0.5 + h / 2)
+    hp = bottom - top
+    x0 = snap(left)
+    d.rectangle([x0, top, x0 + hp // 2, bottom - 1], fill=ORANGE)
+    d.pieslice([x0, top, x0 + hp, bottom - 1], -90, 90, fill=ORANGE)
 
-    mid = outer - width / 2
-    point = lambda deg: (0.5 + mid * math.cos(math.radians(deg)), 0.5 + mid * math.sin(math.radians(deg)))
-    sx, sy = point(-90)
-    d.ellipse([p(sx - width / 2), p(sy - width / 2), p(sx + width / 2), p(sy + width / 2)], fill=GOLD)
-
-    ex, ey = point(210)
-    if tiny:
-        d.ellipse([p(ex - width / 2), p(ey - width / 2), p(ex + width / 2), p(ey + width / 2)], fill=GOLD)
-    else:
-        # Sparkle where the ring ends, cut out from the ring with a navy outline
-        r = 0.13 if size <= 32 else 0.11
-        k, pad = r * 0.3, 0.03
-
-        def star(rr, kk):
-            return [(ex, ey - rr), (ex + kk, ey - kk), (ex + rr, ey), (ex + kk, ey + kk),
-                    (ex, ey + rr), (ex - kk, ey + kk), (ex - rr, ey), (ex - kk, ey - kk)]
-
-        d.polygon([(p(x), p(y)) for x, y in star(r + pad, k + pad * 0.6)], fill=NAVY)
-        d.polygon([(p(x), p(y)) for x, y in star(r, k)], fill=CREAM)
-
-    # Check mark
-    w = p(0.10 if tiny else 0.07)
-    pts = [(0.36, 0.51), (0.47, 0.62), (0.66, 0.41)] if tiny else [(0.38, 0.51), (0.47, 0.60), (0.64, 0.42)]
-    pts = [(p(x), p(y)) for x, y in pts]
-    d.line(pts, fill=CREAM, width=w, joint="curve")
-    for x, y in (pts[0], pts[-1]):
-        d.ellipse([x - w // 2, y - w // 2, x + w // 2, y + w // 2], fill=CREAM)
+    # Horizon lines across the lower half, starting just right of the stem's edge
+    n = lines_for(size)
+    if n:
+        cut_from = x0 + round(hp * 0.2)
+        horizon = 0.5                              # the sun is half risen: first cut at mid-height
+        gaps = {1: [0.11], 2: [0.07, 0.10], 3: [0.05, 0.06, 0.075]}[n]   # cuts widen going down
+        bands = {1: [], 2: [0.14], 3: [0.115, 0.085]}[n]      # and the bands between them thin out
+        y = top + horizon * hp
+        for i, g in enumerate(gaps):
+            gy0 = round(y / SS) * SS
+            gy1 = max(gy0 + SS, round((y + g * hp) / SS) * SS)
+            d.rectangle([cut_from, gy0, x0 + hp, gy1 - 1], fill=CREAM)
+            y = gy1 + (bands[i] * hp if i < len(bands) else 0)
 
     return img.resize((size, size), Image.LANCZOS)
 
