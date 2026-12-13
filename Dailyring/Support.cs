@@ -92,6 +92,9 @@ public sealed class AppState
     /// <summary>Settings: a Windows notification when a background check needs you (sign in, a step to finish).</summary>
     public bool NotifyWhenNeeded { get; set; } = true;
 
+    /// <summary>Settings: minimizing hides the window to the tray icon instead of the taskbar.</summary>
+    public bool MinimizeToTray { get; set; } = true;
+
     [System.Text.Json.Serialization.JsonIgnore]
     public IEnumerable<Game> EnabledGames => GameCatalog.All.Where(g => For(g.Id).Enabled);
     public DateTimeOffset? LastBackgroundRunUtc { get; set; }
@@ -203,12 +206,14 @@ static class Notifier
 {
     static bool _ready;
 
+    /// <summary>A notification was clicked while the app was running (on a pool thread). With no app running, clicking launches it normally.</summary>
+    public static event Action? Invoked;
+
     public static void Init()
     {
         try
         {
-            // Clicking a notification launches the app normally (with its window), so nothing to do here.
-            AppNotificationManager.Default.NotificationInvoked += (_, _) => { };
+            AppNotificationManager.Default.NotificationInvoked += (_, _) => Invoked?.Invoke();
             AppNotificationManager.Default.Register();
             _ready = true;
         }

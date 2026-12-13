@@ -25,6 +25,7 @@
 - You sign in once on each game's own website, inside the app's private browser. Your password goes only to that game.
 - Every hour at :05 a Windows scheduled task runs Dailyring in the background with no window. It only opens a game's page when there's a reward to claim.
 - You get a Windows notification only when a game needs you (for example, to sign in again).
+- While it's open, Dailyring has an icon in the system tray. Minimizing hides the window there (you can turn this off), and **Start with Windows** opens it in the tray when you sign in.
 - Sign-ins and history are kept only on your PC, in `%LOCALAPPDATA%\Dailyring`.
 
 <p align="center">
@@ -46,7 +47,7 @@ dotnet publish Dailyring -c Release -o App
 .\App\Dailyring.exe
 ```
 
-Run it from the folder you want to keep it in: the background task points at that `.exe`. Turn on **Check in automatically** to create the task; turning it off removes it.
+Run it from the folder you want to keep it in: the background task and the startup entry point at that `.exe`. Turn on **Check in automatically** to create the task, and **Start with Windows** to add Dailyring to your startup apps; turning either off removes it again.
 
 ## Disclaimer
 

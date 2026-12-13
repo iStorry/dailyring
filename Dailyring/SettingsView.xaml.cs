@@ -8,7 +8,7 @@ using Microsoft.Web.WebView2.Core;
 namespace Dailyring;
 
 /// <summary>
-/// Settings: which games are checked, signing in and out of each, automatic check-ins, notifications,
+/// Settings: which games are checked, signing in and out of each, automatic check-ins, notifications, startup and the tray,
 /// the activity log and data folder, and resetting the app (the only way setup runs again).
 /// </summary>
 public sealed partial class SettingsView : UserControl
@@ -47,6 +47,8 @@ public sealed partial class SettingsView : UserControl
         _loading = true;
         AutoSwitch.IsOn = autoOn;
         NotifySwitch.IsOn = state.NotifyWhenNeeded;
+        StartupSwitch.IsOn = StartupEntry.IsEnabled();
+        TraySwitch.IsOn = state.MinimizeToTray;
         foreach (var (game, card) in _cards) card.Switch.IsOn = state.For(game.Id).Enabled;
         _loading = false;
         _ = RefreshSignInsAsync();
@@ -250,6 +252,34 @@ public sealed partial class SettingsView : UserControl
         if (_loading) return;
         var state = StateStore.Load();
         state.NotifyWhenNeeded = NotifySwitch.IsOn;
+        StateStore.Save(state);
+    }
+
+    // ---------- Startup and tray ----------
+
+    void StartupSwitch_Toggled(object sender, RoutedEventArgs e)
+    {
+        if (_loading) return;
+        try
+        {
+            StartupEntry.Set(StartupSwitch.IsOn);
+            Log.Write($"Start with Windows turned {(StartupSwitch.IsOn ? "on" : "off")}.");
+        }
+        catch (Exception ex)
+        {
+            Log.Write("Couldn't change Start with Windows: " + ex.Message);
+        }
+        // Show what Windows actually has, if the change didn't take.
+        _loading = true;
+        StartupSwitch.IsOn = StartupEntry.IsEnabled();
+        _loading = false;
+    }
+
+    void TraySwitch_Toggled(object sender, RoutedEventArgs e)
+    {
+        if (_loading) return;
+        var state = StateStore.Load();
+        state.MinimizeToTray = TraySwitch.IsOn;
         StateStore.Save(state);
     }
 

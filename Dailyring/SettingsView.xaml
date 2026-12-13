@@ -55,6 +55,36 @@
                 <TextBlock Text="Games" Style="{StaticResource SectionLabel}" />
                 <StackPanel x:Name="GameCards" Spacing="10" />
                 <TextBlock Style="{StaticResource RowText}" Text="Turning a game off keeps its sign-in. Dailyring just stops checking it." />
+
+                <TextBlock Text="Startup and tray" Style="{StaticResource SectionLabel}" Margin="0,6,0,0" />
+                <Border Style="{StaticResource DrCardBorder}">
+                    <StackPanel>
+                        <Grid Padding="18,14" ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock x:Name="StartupTitle" Text="Start with Windows" Style="{StaticResource RowTitle}" />
+                                <TextBlock Style="{StaticResource RowText}" Text="Opens in the tray when you sign in to this PC." />
+                            </StackPanel>
+                            <ToggleSwitch x:Name="StartupSwitch" Grid.Column="1" VerticalAlignment="Center" Toggled="StartupSwitch_Toggled"
+                                          AutomationProperties.LabeledBy="{Binding ElementName=StartupTitle}" />
+                        </Grid>
+                        <Grid Padding="18,14" ColumnSpacing="16" BorderBrush="{StaticResource DrDivider}" BorderThickness="0,1,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock x:Name="TrayTitle" Text="Minimize to the tray" Style="{StaticResource RowTitle}" />
+                                <TextBlock Style="{StaticResource RowText}" Text="Off the taskbar. Click the tray icon to bring it back." />
+                            </StackPanel>
+                            <ToggleSwitch x:Name="TraySwitch" Grid.Column="1" VerticalAlignment="Center" Toggled="TraySwitch_Toggled"
+                                          AutomationProperties.LabeledBy="{Binding ElementName=TrayTitle}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
             </StackPanel>
 
             <StackPanel Grid.Column="1" Spacing="16">

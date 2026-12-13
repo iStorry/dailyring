@@ -10,7 +10,7 @@ namespace Dailyring;
 public sealed partial class MainWindow : Window
 {
     // Window sizes in device-independent pixels (title bar included).
-    static readonly (int W, int H) Normal = (960, 660), WithBrowser = (1280, 680),
+    static readonly (int W, int H) Normal = (960, 660), WithBrowser = (1280, 680), SettingsSize = (960, 680),
         OnboardingSize = (720, 620), OnboardingWide = (1040, 680);
 
     Microsoft.Web.WebView2.Core.CoreWebView2Environment? _env;
@@ -60,6 +60,7 @@ public sealed partial class MainWindow : Window
         _timer.Tick += (_, _) => { if (!_busy) Refresh(); };
         _timer.Start();
         Closed += (_, _) => _timer.Stop();
+        AppWindow.Changed += AppWindow_Changed;
 
         SyncToggle();
         ApplyEnabledGames(StateStore.Load());
@@ -154,7 +155,7 @@ public sealed partial class MainWindow : Window
     void ShowSettings()
     {
         ShowOnly(SettingsPage);
-        ResizeTo(Normal);
+        ResizeTo(SettingsSize);
         SettingsPage.Load(StateStore.Load(), AutoToggle.IsOn, Web.CoreWebView2);
         SettingsPage.SetBusy(_busy);
     }
@@ -445,6 +446,33 @@ public sealed partial class MainWindow : Window
         SettingsPage.SetAuto(AutoToggle.IsOn); // if the schedule couldn't change, Settings shows the truth
         Refresh();
     }
+
+    // ---------- The tray ----------
+
+    /// <summary>Minimized, with "Minimize to the tray" on: off the taskbar, and the tray icon brings it back.</summary>
+    void AppWindow_Changed(AppWindow sender, AppWindowChangedEventArgs args)
+    {
+        if (sender.IsVisible
+            && sender.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Minimized }
+            && StateStore.Load().MinimizeToTray)
+        {
+            sender.Hide();
+        }
+    }
+
+    /// <summary>Shows the window again from the tray or the taskbar, in front.</summary>
+    public void BringBack()
+    {
+        if (!AppWindow.IsVisible) AppWindow.Show();
+        if (AppWindow.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Minimized } presenter)
+            presenter.Restore();
+        Activate();
+        SetForegroundWindow(WinRT.Interop.WindowNative.GetWindowHandle(this));
+        if (!_busy) Refresh();
+    }
+
+    [DllImport("user32.dll")]
+    static extern bool SetForegroundWindow(IntPtr hwnd);
 
     // Sizes are in device-independent pixels, scaled for the screen's DPI. The window is kept on screen:
     // when it grows (the browser view is wider) it moves back left/up if its edge would go past the screen.
