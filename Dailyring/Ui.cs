@@ -40,22 +40,24 @@ static class Ui
     }
 
     /// <summary>
-    /// Draws the reward ring into <paramref name="canvas"/>, like the app icon: a dark track and one gold
-    /// segment per claimed game, the gaps centred at the top (and bottom for two games).
+    /// Draws the reward ring into <paramref name="canvas"/> on the orange panel: a deep orange track and one
+    /// cream segment per claimed game, the gaps centred at the top (and bottom for two games).
     /// Track and segments share one centre line of radius <paramref name="r"/>, as in the design.
     /// <paramref name="gap"/> is the space between segments' rounded ends, in pixels.
     /// </summary>
+    const uint RingTrack = 0xA3320A, RingFill = 0xFFEDD8;
+
     public static void DrawRing(Canvas canvas, double size, double r, double thickness, double gap, int total, int done)
     {
         canvas.Children.Clear();
         canvas.Width = canvas.Height = size;
         double c = size / 2;
 
-        canvas.Children.Add(Circle(c, r, thickness, 0x33406A));
+        canvas.Children.Add(Circle(c, r, thickness, RingTrack));
         if (total <= 0 || done <= 0) return;
         if (total == 1)
         {
-            canvas.Children.Add(Circle(c, r, thickness, 0xF5B83D));
+            canvas.Children.Add(Circle(c, r, thickness, RingFill));
             return;
         }
 
@@ -94,7 +96,7 @@ static class Ui
         return new Path
         {
             Data = geometry,
-            Stroke = Brush(0xF5B83D),
+            Stroke = Brush(RingFill),
             StrokeThickness = thickness,
             StrokeStartLineCap = PenLineCap.Round,
             StrokeEndLineCap = PenLineCap.Round,

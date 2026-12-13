@@ -215,7 +215,7 @@ public sealed partial class GameCard : UserControl
         SecondaryButton.IsEnabled = !(_busy && _secondary == CardAction.Check);
 
         Root.BorderThickness = new Thickness(_shown && _compact ? 2 : 1);
-        Root.BorderBrush = (Brush)Application.Current.Resources[_shown && _compact ? "DrGoldEdge" : "DrCardStroke"];
+        Root.BorderBrush = (Brush)Application.Current.Resources[_shown && _compact ? "DrBrandEdge" : "DrCardStroke"];
     }
 
     void SetPill(string text, string glyph, uint fore, uint back)
@@ -257,7 +257,7 @@ public sealed partial class GameCard : UserControl
                 Padding = new Thickness(1),
                 CornerRadius = new CornerRadius(7),
                 BorderThickness = new Thickness(2),
-                BorderBrush = new SolidColorBrush(claimed ? _theme!.StripToday : Ui.Rgb(0xB9B3A6)),
+                BorderBrush = new SolidColorBrush(claimed ? _theme!.StripToday : Ui.Rgb(0xC9B8A8)),
                 Child = square,
             });
         }

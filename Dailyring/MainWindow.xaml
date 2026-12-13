@@ -14,7 +14,7 @@
         </Grid.ColumnDefinitions>
 
         <!-- Today: the ring, what's next, and the automatic switch -->
-        <Border x:Name="Hero" Background="{StaticResource DrNavy}" CornerRadius="14" Padding="24" Margin="0,0,16,0">
+        <Border x:Name="Hero" Background="{StaticResource DrHero}" CornerRadius="14" Padding="24" Margin="0,0,16,0">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -24,39 +24,49 @@
                     <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <TextBlock x:Name="DateText" FontSize="13" Foreground="{StaticResource DrCream2}" />
+                <TextBlock x:Name="DateText" FontSize="13" Foreground="{StaticResource DrOnHero2}" />
                 <Grid Grid.Row="1" Width="176" Height="176" Margin="0,20,0,18" HorizontalAlignment="Center">
                     <Canvas x:Name="HeroRing" />
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="16">
                         <TextBlock x:Name="HeroCount" FontFamily="Segoe UI Variable Display" FontSize="44" FontWeight="SemiBold"
-                                   Foreground="{StaticResource DrCream}" HorizontalAlignment="Center" TextLineBounds="Tight" />
-                        <TextBlock Text="claimed" FontSize="13" Foreground="{StaticResource DrCream2}" HorizontalAlignment="Center" TextLineBounds="Tight" />
+                                   Foreground="{StaticResource DrOnHero}" HorizontalAlignment="Center" TextLineBounds="Tight" />
+                        <TextBlock Text="claimed" FontSize="13" Foreground="{StaticResource DrOnHero2}" HorizontalAlignment="Center" TextLineBounds="Tight" />
                     </StackPanel>
                 </Grid>
                 <TextBlock x:Name="HeroTitle" Grid.Row="2" FontFamily="Segoe UI Variable Display" FontSize="22" FontWeight="SemiBold"
-                           Foreground="{StaticResource DrCream}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
-                <TextBlock x:Name="HeroSub" Grid.Row="3" Margin="0,6,0,0" FontSize="13" Foreground="{StaticResource DrCream2}"
+                           Foreground="{StaticResource DrOnHero}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
+                <TextBlock x:Name="HeroSub" Grid.Row="3" Margin="0,6,0,0" FontSize="13" Foreground="{StaticResource DrOnHero2}"
                            HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
                 <StackPanel Grid.Row="5" Spacing="12" Margin="0,16,0,0">
-                    <Border Background="{StaticResource DrNavy2}" CornerRadius="10" Padding="14,0" MinHeight="44">
+                    <Border Background="{StaticResource DrHeroInset}" CornerRadius="10" Padding="14,0" MinHeight="44">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock x:Name="AutoLabel" Text="Check in automatically" FontSize="14" Foreground="{StaticResource DrCream}" VerticalAlignment="Center" />
+                            <TextBlock x:Name="AutoLabel" Text="Check in automatically" FontSize="14" Foreground="{StaticResource DrOnHero}" VerticalAlignment="Center" />
                             <ToggleSwitch x:Name="AutoToggle" Grid.Column="1" VerticalAlignment="Center"
                                           AutomationProperties.LabeledBy="{Binding ElementName=AutoLabel}" Toggled="AutoToggle_Toggled">
                                 <ToggleSwitch.Resources>
-                                    <SolidColorBrush x:Key="ToggleSwitchStrokeOff" Color="#C9C3B4" />
-                                    <SolidColorBrush x:Key="ToggleSwitchStrokeOffPointerOver" Color="#FFF3D6" />
-                                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOff" Color="#C9C3B4" />
-                                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOffPointerOver" Color="#FFF3D6" />
+                                    <!-- On the orange panel: cream track and an orange knob, like the logo inverted. -->
+                                    <SolidColorBrush x:Key="ToggleSwitchStrokeOff" Color="#FFD2B8" />
+                                    <SolidColorBrush x:Key="ToggleSwitchStrokeOffPointerOver" Color="#FFFFFF" />
+                                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOff" Color="#FFD2B8" />
+                                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOffPointerOver" Color="#FFFFFF" />
+                                    <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#FFEDD8" />
+                                    <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#FFFFFF" />
+                                    <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#FFD2B8" />
+                                    <SolidColorBrush x:Key="ToggleSwitchStrokeOn" Color="#FFEDD8" />
+                                    <SolidColorBrush x:Key="ToggleSwitchStrokeOnPointerOver" Color="#FFFFFF" />
+                                    <SolidColorBrush x:Key="ToggleSwitchStrokeOnPressed" Color="#FFD2B8" />
+                                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#C8400F" />
+                                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="#B4380B" />
+                                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPressed" Color="#A3320A" />
                                 </ToggleSwitch.Resources>
                             </ToggleSwitch>
                         </Grid>
                     </Border>
-                    <TextBlock x:Name="LastRunText" FontSize="12" Foreground="{StaticResource DrCream3}" TextWrapping="Wrap" />
+                    <TextBlock x:Name="LastRunText" FontSize="12" Foreground="{StaticResource DrOnHero3}" TextWrapping="Wrap" />
                 </StackPanel>
             </Grid>
         </Border>
@@ -71,7 +81,7 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <Border x:Name="HeroCompact" Background="{StaticResource DrNavy}" CornerRadius="14" Padding="18,16" Margin="0,0,0,14" Visibility="Collapsed">
+            <Border x:Name="HeroCompact" Background="{StaticResource DrHero}" CornerRadius="14" Padding="18,16" Margin="0,0,0,14" Visibility="Collapsed">
                 <Grid ColumnSpacing="16">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
@@ -79,12 +89,12 @@
                     </Grid.ColumnDefinitions>
                     <Grid Width="72" Height="72">
                         <Canvas x:Name="CompactRing" />
-                        <TextBlock x:Name="CompactCount" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource DrCream}"
+                        <TextBlock x:Name="CompactCount" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource DrOnHero}"
                                    HorizontalAlignment="Center" VerticalAlignment="Center" TextLineBounds="Tight" />
                     </Grid>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
-                        <TextBlock x:Name="CompactTitle" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource DrCream}" TextWrapping="Wrap" />
-                        <TextBlock x:Name="CompactSub" FontSize="12" Foreground="{StaticResource DrCream2}" TextWrapping="Wrap" />
+                        <TextBlock x:Name="CompactTitle" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource DrOnHero}" TextWrapping="Wrap" />
+                        <TextBlock x:Name="CompactSub" FontSize="12" Foreground="{StaticResource DrOnHero2}" TextWrapping="Wrap" />
                     </StackPanel>
                 </Grid>
             </Border>

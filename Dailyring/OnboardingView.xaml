@@ -14,7 +14,7 @@
         <Style x:Key="PrivacyText" TargetType="TextBlock">
             <Setter Property="FontSize" Value="13" />
             <Setter Property="LineHeight" Value="19" />
-            <Setter Property="Foreground" Value="#3B3833" />
+            <Setter Property="Foreground" Value="#3D2E25" />
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
     </UserControl.Resources>
@@ -70,7 +70,7 @@
                            Text="Dailyring checks in only on the games you turn on. You can change this any time." />
                 <StackPanel x:Name="GameChoices" Spacing="12" Margin="0,24,0,0" />
                 <Grid Margin="0,12,0,0">
-                    <Rectangle RadiusX="12" RadiusY="12" Stroke="#CFC9BD" StrokeThickness="1" StrokeDashArray="4,3" />
+                    <Rectangle RadiusX="12" RadiusY="12" Stroke="#E3CDB9" StrokeThickness="1" StrokeDashArray="4,3" />
                     <StackPanel Orientation="Horizontal" Spacing="12" Padding="18,14">
                         <FontIcon Glyph="&#xE710;" FontSize="16" Foreground="{StaticResource DrText2}" />
                         <TextBlock Text="More games can be added in a later version." FontSize="13" Foreground="{StaticResource DrText2}" VerticalAlignment="Center" />
@@ -130,8 +130,8 @@
         <ScrollViewer x:Name="FinishStep" Visibility="Collapsed">
             <StackPanel MaxWidth="720" Padding="56,24,56,8">
                 <Grid Width="120" Height="120" HorizontalAlignment="Center">
-                    <Ellipse Width="112" Height="112" Stroke="{StaticResource DrGold}" StrokeThickness="12" />
-                    <Path Data="M42,61 L54,73 L78,47" Stroke="{StaticResource DrNavy}" StrokeThickness="8"
+                    <Ellipse Width="112" Height="112" Stroke="{StaticResource DrBrand}" StrokeThickness="12" />
+                    <Path Data="M42,61 L54,73 L78,47" Stroke="{StaticResource DrHero}" StrokeThickness="8"
                           StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
                 </Grid>
                 <TextBlock Text="You're all set" Style="{StaticResource DrDisplay}" FontSize="28" Margin="0,18,0,0" HorizontalAlignment="Center" />
@@ -143,8 +143,8 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <Border Width="44" Height="44" CornerRadius="10" Background="{StaticResource DrNavy}" VerticalAlignment="Center">
-                            <FontIcon Glyph="&#xE823;" FontSize="20" Foreground="{StaticResource DrGold}" />
+                        <Border Width="44" Height="44" CornerRadius="10" Background="{StaticResource DrHero}" VerticalAlignment="Center">
+                            <FontIcon Glyph="&#xE823;" FontSize="20" Foreground="{StaticResource DrOnHero}" />
                         </Border>
                         <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
                             <TextBlock x:Name="AutoLabel" Text="Check in automatically" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource DrText}" />

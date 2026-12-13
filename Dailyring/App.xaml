@@ -10,53 +10,55 @@
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
             </ResourceDictionary.MergedDictionaries>
 
-            <!-- Dailyring's palette, taken from the app icon: navy, gold and cream on a warm light page. -->
-            <Color x:Key="DrNavyColor">#1E2A4A</Color>
-            <Color x:Key="DrGoldColor">#F5B83D</Color>
-            <SolidColorBrush x:Key="DrPage" Color="#F4F2EE" />
+            <!-- Dailyring's palette, taken from the app icon (the "Sunrise D"): orange on cream.
+                 DrBrand is the logo's own orange. Text sits on the deeper oranges, which keep 4.5:1 with white. -->
+            <SolidColorBrush x:Key="DrPage" Color="#FBF5EE" />
             <SolidColorBrush x:Key="DrCard" Color="#FFFFFF" />
-            <SolidColorBrush x:Key="DrCardStroke" Color="#E6E2DA" />
-            <SolidColorBrush x:Key="DrDivider" Color="#EEEBE4" />
-            <SolidColorBrush x:Key="DrText" Color="#1B1B1F" />
-            <SolidColorBrush x:Key="DrText2" Color="#5F5B53" />
-            <SolidColorBrush x:Key="DrNavy" Color="#1E2A4A" />
-            <SolidColorBrush x:Key="DrNavy2" Color="#27355A" />
-            <SolidColorBrush x:Key="DrGold" Color="#F5B83D" />
-            <SolidColorBrush x:Key="DrGoldEdge" Color="#E0A93A" />
-            <SolidColorBrush x:Key="DrCream" Color="#FFF3D6" />
-            <SolidColorBrush x:Key="DrCream2" Color="#C9C3B4" />
-            <SolidColorBrush x:Key="DrCream3" Color="#A9A391" />
-            <SolidColorBrush x:Key="DrLink" Color="#7A5A12" />
-            <SolidColorBrush x:Key="DrSunken" Color="#EFECE6" />
-            <SolidColorBrush x:Key="DrToolbar" Color="#FAF9F6" />
+            <SolidColorBrush x:Key="DrCardStroke" Color="#EEDFD0" />
+            <SolidColorBrush x:Key="DrDivider" Color="#F4E9DE" />
+            <SolidColorBrush x:Key="DrText" Color="#231A15" />
+            <SolidColorBrush x:Key="DrText2" Color="#6E5E52" />
+            <LinearGradientBrush x:Key="DrHero" StartPoint="0,0" EndPoint="0.35,1">
+                <GradientStop Color="#C8400F" Offset="0" />
+                <GradientStop Color="#B4380B" Offset="1" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="DrHeroInset" Color="#A3320A" />
+            <SolidColorBrush x:Key="DrBrand" Color="#FF5A1F" />
+            <SolidColorBrush x:Key="DrBrandEdge" Color="#FF7A45" />
+            <SolidColorBrush x:Key="DrOnHero" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="DrOnHero2" Color="#FFF0E6" />
+            <SolidColorBrush x:Key="DrOnHero3" Color="#FFE4D3" />
+            <SolidColorBrush x:Key="DrLink" Color="#B33A0C" />
+            <SolidColorBrush x:Key="DrSunken" Color="#F5EADF" />
+            <SolidColorBrush x:Key="DrToolbar" Color="#FEFAF5" />
             <SolidColorBrush x:Key="DrSuccess" Color="#0F6B3A" />
             <SolidColorBrush x:Key="DrSuccessBack" Color="#E3F4E8" />
 
-            <!-- The one gold button per view (AccentButtonStyle). -->
-            <SolidColorBrush x:Key="AccentButtonBackground" Color="#F5B83D" />
-            <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#F7C561" />
-            <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#E0A93A" />
-            <SolidColorBrush x:Key="AccentButtonForeground" Color="#3A2600" />
-            <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#3A2600" />
-            <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#3A2600" />
-            <SolidColorBrush x:Key="AccentButtonBorderBrush" Color="#C98E1F" />
-            <SolidColorBrush x:Key="AccentButtonBorderBrushPointerOver" Color="#C98E1F" />
-            <SolidColorBrush x:Key="AccentButtonBorderBrushPressed" Color="#C98E1F" />
+            <!-- The one orange button per view (AccentButtonStyle). -->
+            <SolidColorBrush x:Key="AccentButtonBackground" Color="#D04412" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#C2400F" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#A9360B" />
+            <SolidColorBrush x:Key="AccentButtonForeground" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#FFE4D3" />
+            <SolidColorBrush x:Key="AccentButtonBorderBrush" Color="#B33A0C" />
+            <SolidColorBrush x:Key="AccentButtonBorderBrushPointerOver" Color="#A9360B" />
+            <SolidColorBrush x:Key="AccentButtonBorderBrushPressed" Color="#9C330B" />
 
-            <!-- Toggle switches: gold track, navy knob. -->
-            <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#F5B83D" />
-            <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#F7C561" />
-            <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#E0A93A" />
-            <SolidColorBrush x:Key="ToggleSwitchStrokeOn" Color="#E0A93A" />
-            <SolidColorBrush x:Key="ToggleSwitchStrokeOnPointerOver" Color="#E0A93A" />
-            <SolidColorBrush x:Key="ToggleSwitchStrokeOnPressed" Color="#E0A93A" />
-            <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#1E2A4A" />
-            <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="#1E2A4A" />
-            <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPressed" Color="#1E2A4A" />
+            <!-- Toggle switches: orange track, white knob. -->
+            <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#D04412" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#C2400F" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#A9360B" />
+            <SolidColorBrush x:Key="ToggleSwitchStrokeOn" Color="#D04412" />
+            <SolidColorBrush x:Key="ToggleSwitchStrokeOnPointerOver" Color="#C2400F" />
+            <SolidColorBrush x:Key="ToggleSwitchStrokeOnPressed" Color="#A9360B" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPressed" Color="#FFE4D3" />
 
-            <SolidColorBrush x:Key="HyperlinkButtonForeground" Color="#7A5A12" />
-            <SolidColorBrush x:Key="HyperlinkButtonForegroundPointerOver" Color="#4F3A0A" />
-            <SolidColorBrush x:Key="HyperlinkButtonForegroundPressed" Color="#4F3A0A" />
+            <SolidColorBrush x:Key="HyperlinkButtonForeground" Color="#B33A0C" />
+            <SolidColorBrush x:Key="HyperlinkButtonForegroundPointerOver" Color="#8F2E09" />
+            <SolidColorBrush x:Key="HyperlinkButtonForegroundPressed" Color="#8F2E09" />
 
             <Style x:Key="DrDisplay" TargetType="TextBlock">
                 <Setter Property="FontFamily" Value="Segoe UI Variable Display" />

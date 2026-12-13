@@ -73,12 +73,12 @@ public sealed partial class MainWindow : Window
     void StyleTitleBar()
     {
         var bar = AppWindow.TitleBar;
-        var page = Ui.Rgb(0xF4F2EE);
+        var page = Ui.Rgb(0xFBF5EE);
         bar.BackgroundColor = bar.InactiveBackgroundColor = page;
         bar.ButtonBackgroundColor = bar.ButtonInactiveBackgroundColor = page;
-        bar.ButtonHoverBackgroundColor = Ui.Rgb(0xE8E4DC);
-        bar.ButtonPressedBackgroundColor = Ui.Rgb(0xDDD8CE);
-        bar.ForegroundColor = bar.ButtonForegroundColor = bar.ButtonHoverForegroundColor = Ui.Rgb(0x1B1B1F);
+        bar.ButtonHoverBackgroundColor = Ui.Rgb(0xF1E3D5);
+        bar.ButtonPressedBackgroundColor = Ui.Rgb(0xE7D5C4);
+        bar.ForegroundColor = bar.ButtonForegroundColor = bar.ButtonHoverForegroundColor = Ui.Rgb(0x231A15);
     }
 
     async Task LoadGameIconsAsync()

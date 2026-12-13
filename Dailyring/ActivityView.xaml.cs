@@ -22,8 +22,8 @@ public sealed partial class ActivityView : UserControl
     static readonly Regex LinePattern = new(@"^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2})  (.*)$");
     static readonly Regex ResultPattern = new(@"^(CheckedIn|AlreadyDone|NeedsLogin|NeedsUser|Failed)\.\s?(.*)$");
 
-    // Colours on the terminal's dark ground (all at least 4.5:1 against #141A2E).
-    const uint TimeColor = 0x8A90A6, TextColor = 0xE6E2DA, StepColor = 0xA9A391, NeutralSource = 0xC9C3B4,
+    // Colours on the terminal's dark ground (all at least 4.5:1 against #1E1613).
+    const uint TimeColor = 0x998B80, TextColor = 0xE9DDD3, StepColor = 0xA99A8E, NeutralSource = 0xC9BDB2,
         Claimed = 0x6FD08C, AlreadyClaimed = 0x8FCB9F, NeedsYou = 0xF5B83D, FailedColor = 0xF07A7A;
 
     static uint GameColor(Game g) => g == GameCatalog.Genshin ? 0xF2B45Au : 0xB3ADF5u;

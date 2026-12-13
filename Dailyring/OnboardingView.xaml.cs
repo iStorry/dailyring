@@ -88,7 +88,7 @@ public sealed partial class OnboardingView : UserControl
                 Height = 8,
                 RadiusX = 4,
                 RadiusY = 4,
-                Fill = AppBrush(i == step ? "DrGoldEdge" : "DrCardStroke"),
+                Fill = AppBrush(i == step ? "DrBrandEdge" : "DrCardStroke"),
             });
         }
         AutomationProperties.SetName(Dots, $"Step {step + 1} of {StepCount}");
@@ -173,7 +173,7 @@ public sealed partial class OnboardingView : UserControl
         bool on = _choices[game].IsOn;
         var card = _choiceCards[game];
         card.BorderThickness = new Thickness(on ? 2 : 1);
-        card.BorderBrush = AppBrush(on ? "DrGoldEdge" : "DrCardStroke");
+        card.BorderBrush = AppBrush(on ? "DrBrandEdge" : "DrCardStroke");
         card.Padding = on ? new Thickness(17, 15, 17, 15) : new Thickness(18, 16, 18, 16);
     }
 
@@ -323,7 +323,7 @@ public sealed partial class OnboardingView : UserControl
             {
                 Style = (Style)Application.Current.Resources["DrCardBorder"],
                 BorderThickness = new Thickness(current ? 2 : 1),
-                BorderBrush = AppBrush(current ? "DrGoldEdge" : "DrCardStroke"),
+                BorderBrush = AppBrush(current ? "DrBrandEdge" : "DrCardStroke"),
                 Padding = current ? new Thickness(15, 13, 15, 13) : new Thickness(16, 14, 16, 14),
                 Child = content,
             });
