@@ -1,11 +1,29 @@
 # Build output
 bin/
 obj/
+publish/
+*.binlog
 
 # The installed app the scheduled task runs (rebuilt with dotnet publish)
 App/
 
 # Editor and tool files
 .vs/
+.vscode/
+.idea/
 *.user
 *.suo
+*.swp
+.claude/settings.local.json
+
+# Python cache (Assets/make_icon.py)
+__pycache__/
+*.pyc
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Logs
+*.log
