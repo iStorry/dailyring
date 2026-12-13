@@ -1,0 +1,11 @@
+# Build output
+bin/
+obj/
+
+# The installed app the scheduled task runs (rebuilt with dotnet publish)
+App/
+
+# Editor and tool files
+.vs/
+*.user
+*.suo

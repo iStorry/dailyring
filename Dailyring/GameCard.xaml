@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Dailyring.GameCard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Border x:Name="Root" Style="{StaticResource DrCardBorder}" Padding="20,18">
+        <StackPanel x:Name="Body" Spacing="14">
+
+            <!-- Icon, name and status pill -->
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border x:Name="IconBox" Width="44" Height="44" CornerRadius="10">
+                    <Grid>
+                        <FontIcon x:Name="GameIcon" FontSize="20" />
+                        <Image x:Name="GameImage" Visibility="Collapsed" Stretch="UniformToFill" />
+                    </Grid>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                    <TextBlock x:Name="TitleText" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource DrText}" />
+                    <TextBlock x:Name="SubtitleText" Style="{StaticResource DrCaption}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+                <Border x:Name="Pill" Grid.Column="2" VerticalAlignment="Center" CornerRadius="11" Padding="10,4">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon x:Name="PillIcon" FontSize="12" />
+                        <TextBlock x:Name="PillText" FontSize="12" FontWeight="SemiBold" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Claimed: today's reward and the last 7 days -->
+            <Grid x:Name="ClaimedBody" ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Bottom" Spacing="2">
+                    <TextBlock Text="Today's reward" Style="{StaticResource DrCaption}" />
+                    <TextBlock x:Name="RewardText" Style="{StaticResource DrDisplay}" FontSize="22" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" VerticalAlignment="Bottom" Spacing="6">
+                    <TextBlock x:Name="StripLabel" Style="{StaticResource DrCaption}" HorizontalAlignment="Right" />
+                    <StackPanel x:Name="Strip" Orientation="Horizontal" Spacing="4" HorizontalAlignment="Right" />
+                </StackPanel>
+            </Grid>
+
+            <!-- Every other state: a headline, an optional progress bar and a line of detail -->
+            <StackPanel x:Name="MessageBody" Spacing="10" Visibility="Collapsed">
+                <TextBlock x:Name="MessageTitle" Style="{StaticResource DrDisplay}" FontSize="20" />
+                <ProgressBar x:Name="Progress" IsIndeterminate="True" Visibility="Collapsed" />
+                <TextBlock x:Name="MessageText" Style="{StaticResource DrSecondary}" />
+            </StackPanel>
+
+            <!-- Footer: when it comes back, and what you can do -->
+            <Border BorderBrush="{StaticResource DrDivider}" BorderThickness="0,1,0,0" Padding="0,12,0,0">
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="FooterText" Style="{StaticResource DrCaption}" VerticalAlignment="Center" />
+                    <Button x:Name="SecondaryButton" Grid.Column="1" Click="SecondaryButton_Click" MinHeight="32" Padding="12,0" FontSize="13" />
+                    <Button x:Name="PrimaryButton" Grid.Column="2" Click="PrimaryButton_Click" MinHeight="32" Padding="12,0" FontSize="13" />
+                </Grid>
+            </Border>
+        </StackPanel>
+    </Border>
+</UserControl>
